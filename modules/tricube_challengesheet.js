@@ -12,7 +12,6 @@ export default class TRICUBE_CHALLENGE_SHEET extends (foundry.appv1?.sheets?.Act
     getData() {
       const data = super.getData();
       data.settings = { enableRank: game.settings.get("tricube", "enableRank") };
-      data.isGM = game.user.isGM;
       return data;
     }
 
@@ -52,7 +51,7 @@ export default class TRICUBE_CHALLENGE_SHEET extends (foundry.appv1?.sheets?.Act
     async _onTraitChange(event, data)
     {
       event.preventDefault();
-      if (!game.user.isGM) return;
+      if (!this.isEditable) return;
       const traits = ["", "Agile", "Brawny", "Crafty"];
       const current = traits.indexOf(this.actor.system.trait ?? "");
       await this.actor.update ({ 'system.trait': traits[(current + 1) % traits.length] });
@@ -62,7 +61,7 @@ export default class TRICUBE_CHALLENGE_SHEET extends (foundry.appv1?.sheets?.Act
     async _onDifficultyChange(event, data)
     {
       event.preventDefault();
-      if (!game.user.isGM) return;
+      if (!this.isEditable) return;
       const difficulties = [4, 5, 6];
       const current = difficulties.indexOf(this.actor.system.difficulty);
       await this.actor.update ({ 'system.difficulty': difficulties[(current + 1) % difficulties.length] });
